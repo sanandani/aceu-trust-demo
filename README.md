@@ -1,44 +1,54 @@
-# ACE-U Entra Trust
+# ACE-U Trust Demo
 
-**v0.1** · Read-only scoring for Microsoft Entra workload identities · [Project homepage](https://imshubh.com)
+**A Dockerized, synthetic-profile API for exploring the ACE-U concept.** It exposes three fictional profiles and returns separate, explainable examples for Authenticity, Credibility, Empathy, and Uniqueness.
 
-`aceu-entra-trust` scores application identities on Authenticity, Uniqueness, and Credibility (ACE-U). It reads saved Microsoft Graph JSON offline or queries Graph v1.0 with read permissions. It never changes tenant state. The score is a transparent triage aid, not a security certification.
+## Framework and limits
 
-## Install and run offline
+ACE-U is a conceptual framework with four separate, non-compensatory checks: a strong dimension does not make up for a weak one. This demo returns an illustrative index for each dimension; it does not combine them into an overall trust score or rank.
 
-Requires Python 3.10+.
+The framework and these example indices are not empirically validated. All profiles and evidence in this demo are synthetic. Do not submit real people's profiles or use these outputs for hiring, access, security, or other decisions about people.
+
+## Run the demo
+
+You need Docker Desktop or Docker Engine with the Compose plugin.
+
+```bash
+docker compose up --build -d
+```
+
+The API listens on `http://localhost:8000`. Try these endpoints:
+
+```bash
+curl -sS http://localhost:8000/health
+curl -sS http://localhost:8000/profiles
+curl -sS http://localhost:8000/profiles/builder/aceu
+```
+
+Open [http://localhost:8000/docs](http://localhost:8000/docs) for interactive API documentation. Stop the container with:
+
+```bash
+docker compose down
+```
+
+### Example output
+
+`GET /profiles/builder/aceu` returns the four dimensions independently. Its example indices are `authenticity: 1.0`, `credibility: 0.4`, `empathy: 0.75`, and `uniqueness: 0.7`. Each dimension also includes an explanation, evidence count, and coverage note. An empty evidence category is `null`, not a score of zero.
+
+## Related Entra project
+
+The separate read-only Microsoft Entra workload-identity package is documented and maintained in the canonical [`entra-trust-demo` repository](https://github.com/sanandani/entra-trust-demo). Its weighted v0.1 triage band is a pragmatic heuristic, not an ACE-U assessment; it is separate from this demo's four illustrative dimensions.
+
+## Development
+
+Python 3.10 or newer is required for the test and CLI tooling.
 
 ```bash
 python -m pip install '.[dev]'
 pytest
-aceu-entra --input examples/sample-export.json --format markdown
-aceu-entra --input examples/sample-export.json --format sarif --out results.sarif --fail-under 55
 ```
 
-Formats: `json`, `markdown`, and `sarif` (SARIF 2.1.0). `--out -` writes to stdout. Each report carries the project link [https://imshubh.com](https://imshubh.com).
-
-## Live, read-only Graph audit
-
-Install `python -m pip install '.[graph]'`, then configure `GRAPH_TOKEN` or Azure Identity's `DefaultAzureCredential`. The token needs read access for applications, service principals, application owners, federated identity credentials, and app role assignments. `GRAPH_TOKEN` takes precedence. Graph 403/404 responses for per-application relationships are treated as unavailable or empty; other Graph and network errors stop the run. Configure the matching permissions to get complete results.
-
-```bash
-aceu-entra --format json --out tenant-report.json
-```
-
-## Model
-
-Total = `0.4 × Authenticity + 0.2 × Uniqueness + 0.4 × Credibility`. Scores are clamped to 0–100. Bands: **trusted** at 80+, **review** at 55–79.99, **risky** below 55.
-
-See [trust model](docs/trust-model.md), [roadmap](docs/roadmap.md), and [contributing](CONTRIBUTING.md).
-
-## Current scope and unimplemented features
-
-v0.1 assesses application registrations using credential age and expiry, duplicate display names, audience, owner presence, and app role assignment count. It does not yet evaluate Conditional Access coverage for workload identities, sign-in activity, named privileged roles, managed identities comprehensively, or Entra agent identities. It has no HTML report, `azd`/Bicep deployment, YAML threshold configuration, JUnit output, or Compose example. These are tracked in the roadmap. Graph pagination is supported for collection reads.
+The FastAPI example is implemented in `main.py` and `scoring.py`. The Docker image runs that API as a non-root user.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
----
-
-Read-only workload identity triage from [imshubh.com](https://imshubh.com).

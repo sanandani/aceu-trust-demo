@@ -1,16 +1,10 @@
-# Roadmap
+# Demo roadmap
 
-Good first issues for this project:
+This repository focuses on the Dockerized synthetic-profile API. Possible next steps include:
 
-1. Add Conditional Access for workload identities coverage checks.
-2. Add sign-in log checks and define a safe lookback window.
-3. Identify named privileged app roles and distinguish their risk.
-4. Inventory and score managed identities comprehensively.
-5. Add coverage for Microsoft Entra agent identities.
-6. Add a self-contained HTML report.
-7. Provide `azd` and Bicep deployment examples for least-privilege setup.
-8. Support YAML-configured thresholds and weights.
-9. Add JUnit XML output for CI systems.
-10. Add a Docker Compose example for local offline use.
+1. Add endpoint examples for each fictional profile.
+2. Add a small web view that presents all four dimensions separately.
+3. Improve explanations and evidence-coverage examples without introducing a combined score.
+4. Document container image publishing and local development workflows.
 
-Project homepage: [https://imshubh.com](https://imshubh.com).
+The Microsoft Entra workload-identity package has a separate roadmap in its [canonical repository](https://github.com/sanandani/entra-trust-demo).
