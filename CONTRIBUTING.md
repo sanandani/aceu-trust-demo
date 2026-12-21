@@ -1,15 +1,19 @@
 # Contributing
 
-Contributions are welcome. Keep scoring deterministic and explain every rule in `docs/trust-model.md`. Avoid adding write operations or collecting tenant data beyond the stated Graph v1.0 scope.
+This repository's primary demo is the synthetic-profile FastAPI service in `main.py` and `scoring.py`. Keep its four dimensions separate and explained. Do not add a compensatory total or introduce real-person data.
+
+The Microsoft Entra workload-identity package is a separate project; send changes to its [canonical repository](https://github.com/sanandani/entra-trust-demo).
 
 ## Development
 
 ```bash
 python -m pip install '.[dev]'
 pytest
-aceu-entra --input examples/sample-export.json --format json
+docker compose up --build -d
 ```
 
-Add or update tests for scoring behavior and report output. Keep sample exports synthetic, remove tenant identifiers, and never commit tokens or credentials. Use focused commits and describe behavioral changes in the pull request.
+Add or update tests for behavior changes. Keep every example synthetic, and never commit tenant identifiers, tokens, or credentials.
 
-Project homepage: [https://imshubh.com](https://imshubh.com).
+## ACE-U framing
+
+Authenticity, Credibility, Empathy, and Uniqueness are separate, non-compensatory dimensions. The framework is conceptual and has not been empirically validated. Never use the demo to assess real people or make decisions about them.
